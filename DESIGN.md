@@ -63,7 +63,7 @@ export type State = {
 
 *Shape of the state of each of the types
 
-The state for each of the three types (cards, lists, boards) is normalized. This means that the data is treated as if it were a database. Each type gets its own table for storing data. Each table stores individual items with ids of the items as keys which are used for referencing the items. The ids of each item are stored in an array and is used to indicate ordering.
+The state for each of the three types (cards, lists, boards) is normalized. This means that the data is treated as if it were a database. Each type gets its own table for storing data. Each table stores individual items with ids of the items as keys which are used for referencing the items. Each parent stores its children's id in an array.
 
 NB: The card does not contain the listIds and the lists do not contain the boardIds. Order is always stored in the parent array.
 
@@ -95,14 +95,14 @@ My choice: An array of Ids in each list.
 * It solves the rebalancing problem in position numbers since an array has no position number and there's nothing to run out of precision of.
 
 -What it costs:
-*Arrays don't map well onto SQL rows because a table has no built in order. I will have to figure out a way to fix this issue as we go on.
+*Arrays don't map well onto SQL rows because a table has no built in order. From my research, i found two options: store the array as JSON in a column, or add a position column and convert.I have not decided on which fix to use.
 
 * An array can contain mistakes that typescript can't catch since the ids are stored as strings.
 
 * Because moving a card from one list to another changes two arrays, we have to find a way to save the two records so that one is not lost.
 
 Test Cases:
-Case 1: move to the end of a list
+Case 1: move to the end of the same list
 Before: list1.CardIds = [c1, c2,c3] , list2.cardIds = [ c4] 
 Action: move c1 to the end of the list 1 array
 After: list1.cardIds = [ c2, c3, c1] , list2.cardIds = [ c4]
@@ -127,7 +127,7 @@ App
           ListHeader
           Card
           AddCardForm
-        AddListForm
+       AddListForm
 
 * Component Note: 
 App:
@@ -140,15 +140,19 @@ List:
 Renders the list.cardIds into cards in order. It is repeated once per column. It has a list props.
 
 ListHeader:
-Shows a list title and number of cards in a list and can be renamed and deleted. It has title and cardCount prop.
+Shows a list title and number of cards in a list and will gain rename and delete in stage 2. It has title and cardCount prop.
 
 Card:
-Shows one card's title and is repeated multiple times for every card. It can be edited, deleted and dragged between different lists. It has a card prop.
+Shows one card's title and is repeated multiple times for every card. It will gain edit, delete and drag between different lists in stage 2. It has a card prop.
 
 AddCardForm:
-It is a placeholder for the "add a card" area. It is an area to add new cards and is repeated once. It has no props.
+It is a placeholder for the "add a card" area. It is an area to add new cards and is repeated once per list. It has no props.
 
 AddListForm:
 It is a placeholder for the "add a list" area. It is an area to add new lists and is repeated once. It has no props.
+
+** Stage 1 : Complete
+
+
 
 
