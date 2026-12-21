@@ -160,7 +160,20 @@ From Stage 1, I got a static board built from the board, list and card types. I 
 
  Each user change is described as an action, with a type and details needed for the action to occur. Each action goes through a reducer (useReducer) and the reducer needs the details to perform the action. The component dispatches an action and the reducer receives the current state and the action and returns the new state and the old state is left untouched.
 
+### Actions
+- `addCard`: carries `listId` of the list it is being placed in to know which list's cardId array to place the new id and the whole new `Card` object. The client creates the card's id before dispatching.
 
+- `deleteCard`: carries the `cardId` of the card being deleted and the `listId` of the list the card is in. The two ids are needed since the change is happening in two places: the list's `cardIds` array which loses the card's id and the cards collection which loses the card itself.
+
+- `editCard`: carries the `cardId` of the card and the new `title`. The `listId` is not needed because the change only occurs on the card object.
+
+- `addList`: carries the `boardId` of the board it is entering and the whole new `List` object. The `boardId` is needed because it holds the `listIds` and the client creates the `listId` before dispatching.
+
+- `renameList`: carries the `listId` of the list and the new `title` because only the list changes.
+
+- `deleteList`: carries the `boardId` of the board the list is located in and the `listId` of the list being deleted. The `boardId` is needed because the board holds the `listIds`.
+
+- `moveCard`: carries the `cardId` of the card, the `fromListId` which shows the list the card is coming from, `toListId` which shows the new list the card is going to, `toIndex` which shows the position (index) of the card in the new list. Two `listIds` arrays change that's why both ids are needed.
 
 
 
