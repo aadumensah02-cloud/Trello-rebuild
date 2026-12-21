@@ -154,5 +154,11 @@ It is a placeholder for the "add a list" area. It is an area to add new lists an
 ** Stage 1 : Complete
 
 
+STAGE 2: State, actions and drag and drop
+
+From stage 1, we got a static board filled with the necessary objects and their requirements and the features of each object. We went through various cases like moving a card within a list and others but we didn't show how the change would be done. This is what stage 2 is for. Each change goes through a reducer 
+
+
+
 
 
