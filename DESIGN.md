@@ -156,7 +156,9 @@ It is a placeholder for the "add a list" area. It is an area to add new lists an
 
 STAGE 2: State, actions and drag and drop
 
-From stage 1, we got a static board filled with the necessary objects and their requirements and the features of each object. We went through various cases like moving a card within a list and others but we didn't show how the change would be done. This is what stage 2 is for. Each change goes through a reducer 
+From Stage 1, I got a static board built from the board, list and card types. I went through various cases like moving a card within a list, to another list, changing the position of cards within a list and others but I didn't show how the change would be done. This is what Stage 2 is for.
+
+ Each user change is described as an action, with a type and details needed for the action to occur. Each action goes through a reducer (useReducer) and the reducer needs the details to perform the action. The component dispatches an action and the reducer receives the current state and the action and returns the new state and the old state is left untouched.
 
 
 
