@@ -176,4 +176,8 @@ From Stage 1, I got a static board built from the board, list and card types. I 
 - `moveCard`: carries the `cardId` of the card, the `fromListId` which shows the list the card is coming from, `toListId` which shows the new list the card is going to, `toIndex` which shows the position (index) of the card in the new list. Two `listIds` arrays change that's why both ids are needed.
 
 
+### Why a reducer must be pure:
+A pure reducer means that the same state and action always returns the same result and the old state is never changed. This is useful for my tests. Because the result is always the same, a test can write down the exact state it expects and checks it. One starting state can be reused in many tests, because no test alters it for the next one.
+
+
 
