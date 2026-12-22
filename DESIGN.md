@@ -187,3 +187,5 @@ the `moveCard` action has a `toIndex`, which shows the card's position in the de
 
 ### Deleting a list
 When a list is deleted, the cards in the list are also deleted. The reducer removes cards in the same action and it finds the ids of the cards in the list's own cardIds array. This solves the problem I encountered at the beginning, when designing the data model section: the cost of choosing the normalized state which would leave orphaned cards behind. The reducer does not need the card ids because it will read them from the list itself. So adding it to the action will just create a second copy of it which could disagree with the list's real `cardIds`.
+
+** Stage 2: Complete

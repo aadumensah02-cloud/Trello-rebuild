@@ -1,0 +1,30 @@
+body {
+    margin: 0;
+    font-family: "Quicksand", sans-serif;
+}
+
+.board {
+    padding: 16px;
+}
+
+.lists {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    overflow-x: scroll;
+}
+
+.list {
+    width: 272px;
+    flex-shrink: 0;
+    background: #ebecf0;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.card {
+    background: white;
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 8px;
+}
