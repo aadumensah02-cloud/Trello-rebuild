@@ -179,5 +179,11 @@ From Stage 1, I got a static board built from the board, list and card types. I 
 ### Why a reducer must be pure:
 A pure reducer means that the same state and action always returns the same result and the old state is never changed. This is useful for my tests. Because the result is always the same, a test can write down the exact state it expects and checks it. One starting state can be reused in many tests, because no test alters it for the next one.
 
+### Who creates ids:
+The client creates the ids before dispatching. The client code in the component that handles the button creates it, using the crypto.randomUUID() function, which is built into the browser. The id is created when a new list or card is created. The reducer does not create the id because the same state and action wouldn't give the same result because it would give a different result each time
 
+### The moveCard rule
+the `moveCard` action has a `toIndex`, which shows the card's position in the destination list after it has been moved from its old place. for example if I have an array of [c1, c2, c3] and I want to move c2 to the end of the line, the `moveCard` action would move the card from where it is to the new position which is [c1, c3, c2]. `toIndex` is the card's final index in the destination list, so index 2 means the last position of the three-item array. The cost is in the drag code. The card being dragged is still on screen when it is dropped, so the drag code must count the drop position without that card before it dispatches the action. If this is not done, the card will be placed one place off when moving down within the same list.
 
+### Deleting a list
+When a list is deleted, the cards in the list are also deleted. The reducer removes cards in the same action and it finds the ids of the cards in the list's own cardIds array. This solves the problem I encountered at the beginning, when designing the data model section: the cost of choosing the normalized state which would leave orphaned cards behind. The reducer does not need the card ids because it will read them from the list itself. So adding it to the action will just create a second copy of it which could disagree with the list's real `cardIds`.
