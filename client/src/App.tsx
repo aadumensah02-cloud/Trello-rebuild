@@ -1,7 +1,5 @@
 import { sampleData } from "./sampleData";
-import Card from "./components/Card";
-import List from "./components/List";
-import AdCardForm from "./components/AddCardForm";
+
 import Board from "./components/Board";
 
 export default function App() {
