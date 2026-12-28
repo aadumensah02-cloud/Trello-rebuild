@@ -41,3 +41,23 @@ describe("addList", () => {
     expect(result.boards.b1.listIds).toEqual(["l1", "l2"]);
   });
 });
+
+const startWithCard: State = {
+  boards: { b1: { id: "b1", title: "To-do", listIds: ["l1"] } },
+  lists: { l1: { id: "l1", title: "Complete Web-App", cardIds: ["c1"] } },
+  cards: { c1: { id: "c1", title: "Write tests" } },
+};
+
+describe("deleteList", () => {
+  it("removes the list, its id from the board, and its cards", () => {
+    const result = reducer(startWithCard, {
+      type: "deleteList",
+      boardId: "b1",
+      listId: "l1",
+    });
+
+    expect(result.lists.l1).toBeUndefined();
+    expect(result.boards.b1.listIds).toEqual([]);
+    expect(result.cards.c1).toBeUndefined();
+  });
+});

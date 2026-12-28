@@ -30,7 +30,32 @@ export function reducer(state: State, action: Action): State {
           },
         },
       };
+    case "deleteList": {
+      const list = state.lists[action.listId];
 
+      const newLists = { ...state.lists };
+      delete newLists[action.listId];
+
+      const newCards = { ...state.cards };
+      for (const cardId of list.cardIds) {
+        delete newCards[cardId];
+      }
+
+      return {
+        ...state,
+        lists: newLists,
+        cards: newCards,
+        boards: {
+          ...state.boards,
+          [action.boardId]: {
+            ...state.boards[action.boardId],
+            listIds: state.boards[action.boardId].listIds.filter(
+              (id) => id !== action.listId,
+            ),
+          },
+        },
+      };
+    }
     default:
       return state;
   }
