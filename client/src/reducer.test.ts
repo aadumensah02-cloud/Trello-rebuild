@@ -62,13 +62,30 @@ describe("deleteList", () => {
   });
 });
 
-
 describe("addCard", () => {
-    it("adds a card and puts its id at the end of the lists cardIds", () => {
-        const newCard = {id: "c2", title: "Project Mobile" }
-        const result = reducer(startWithCard, {type: "addCard", listId: "l1", card: newCard })
+  it("adds a card and puts its id at the end of the lists cardIds", () => {
+    const newCard = { id: "c2", title: "Project Mobile" };
+    const result = reducer(startWithCard, {
+      type: "addCard",
+      listId: "l1",
+      card: newCard,
+    });
 
-        expect(result.cards.c2).toEqual(newCard)
-        expect(result.lists.l1.cardIds).toEqual(["c1", "c2"])
+    expect(result.cards.c2).toEqual(newCard);
+    expect(result.lists.l1.cardIds).toEqual(["c1", "c2"]);
+  });
+});
+
+describe("editCard", () => {
+    it("changes the title of a card", () => {
+        const result = reducer(startWithCard, { type: "editCard", cardId: "c1", title: "Completed written tests" })
+
+        expect(result.cards.c1.title).toBe("Completed written tests")
+    })
+
+    it("does not change the original state", () => {
+        reducer(startWithCard, { type: "editCard", cardId: "c1", title: "Completed written tests" })
+
+        expect(startWithCard.cards.c1.title).toBe("Write tests")
     })
 })
