@@ -1,6 +1,7 @@
 import type { State } from "./types";
 import type { Action } from "./actions";
 
+
 export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case "renameList":
@@ -56,6 +57,21 @@ export function reducer(state: State, action: Action): State {
         },
       };
     }
+    case "addCard":
+      return {
+        ...state,
+        cards: {
+          ...state.cards,
+          [action.card.id]: action.card,
+        },
+        lists: {
+          ...state.lists,
+          [action.listId]: {
+            ...state.lists[action.listId],
+            cardIds: [...state.lists[action.listId].cardIds, action.card.id],
+          },
+        },
+      };
     default:
       return state;
   }

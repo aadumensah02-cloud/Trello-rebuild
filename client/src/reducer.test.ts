@@ -61,3 +61,14 @@ describe("deleteList", () => {
     expect(result.cards.c1).toBeUndefined();
   });
 });
+
+
+describe("addCard", () => {
+    it("adds a card and puts its id at the end of the lists cardIds", () => {
+        const newCard = {id: "c2", title: "Project Mobile" }
+        const result = reducer(startWithCard, {type: "addCard", listId: "l1", card: newCard })
+
+        expect(result.cards.c2).toEqual(newCard)
+        expect(result.lists.l1.cardIds).toEqual(["c1", "c2"])
+    })
+})
