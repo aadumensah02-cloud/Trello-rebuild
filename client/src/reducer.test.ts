@@ -77,15 +77,39 @@ describe("addCard", () => {
 });
 
 describe("editCard", () => {
-    it("changes the title of a card", () => {
-        const result = reducer(startWithCard, { type: "editCard", cardId: "c1", title: "Completed written tests" })
+  it("changes the title of a card", () => {
+    const result = reducer(startWithCard, {
+      type: "editCard",
+      cardId: "c1",
+      title: "Completed written tests",
+    });
 
-        expect(result.cards.c1.title).toBe("Completed written tests")
+    expect(result.cards.c1.title).toBe("Completed written tests");
+  });
+
+  it("does not change the original state", () => {
+    reducer(startWithCard, {
+      type: "editCard",
+      cardId: "c1",
+      title: "Completed written tests",
+    });
+
+    expect(startWithCard.cards.c1.title).toBe("Write tests");
+  });
+});
+
+describe("deleteCard", () => {
+    it("removes a card and its id from the list", () => {
+        const result = reducer(startWithCard, { type: "deleteCard", cardId: "c1", listId: "l1" })
+
+        expect(result.cards.c1).toBeUndefined()
+        expect(result.lists.l1.cardIds).toEqual([])
     })
 
     it("does not change the original state", () => {
-        reducer(startWithCard, { type: "editCard", cardId: "c1", title: "Completed written tests" })
+        reducer(startWithCard, { type: "deleteCard", cardId: "c1", listId: "l1" })
 
-        expect(startWithCard.cards.c1.title).toBe("Write tests")
+        expect(startWithCard.cards.c1).toBeDefined()
+        expect(startWithCard.lists.l1.cardIds).toEqual(["c1"])
     })
 })

@@ -82,6 +82,25 @@ export function reducer(state: State, action: Action): State {
           },
         },
       };
+    case "deleteCard": {
+      const newCards = { ...state.cards };
+      delete newCards[action.cardId];
+
+      return {
+        ...state,
+        cards: newCards,
+        lists: {
+          ...state.lists,
+          [action.listId]: {
+            ...state.lists[action.listId],
+            cardIds: state.lists[action.listId].cardIds.filter(
+              (id) => id !== action.cardId,
+            ),
+          },
+        },
+      };
+    }
+
     default:
       return state;
   }
