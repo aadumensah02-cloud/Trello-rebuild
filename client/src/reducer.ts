@@ -105,10 +105,11 @@ export function reducer(state: State, action: Action): State {
       const to = state.lists[action.toListId];
 
       const newFromIds = from.cardIds.filter((id) => id !== action.cardId);
+      const base = action.fromListId === action.toListId ? newFromIds : to.cardIds
       const newToIds = [
-        ...to.cardIds.slice(0, action.toIndex),
+        ...base.slice(0, action.toIndex),
         action.cardId,
-        ...to.cardIds.slice(action.toIndex),
+        ...base.slice(action.toIndex),
       ];
 
       return {

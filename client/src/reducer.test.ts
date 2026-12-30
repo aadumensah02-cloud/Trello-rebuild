@@ -143,7 +143,45 @@ describe("moveCard", () => {
       toIndex: 0,
     });
 
-    expect(result.lists.l1.cardIds).toEqual(["c1", "c3"])
-    expect(result.lists.l2.cardIds).toEqual(["c2", "c4"])
+    expect(result.lists.l1.cardIds).toEqual(["c1", "c3"]);
+    expect(result.lists.l2.cardIds).toEqual(["c2", "c4"]);
   });
+
+  it("moves a card down within the same list", () => {
+    const result = reducer(moveStart, {
+      type: "moveCard",
+      cardId: "c1",
+      fromListId: "l1",
+      toListId: "l1",
+      toIndex: 2,
+    });
+
+    expect(result.lists.l1.cardIds).toEqual(["c2", "c3", "c1"]);
+  });
+
+  it("moves a card up within the same list", () => {
+    const result = reducer(moveStart, {
+      type: "moveCard",
+      cardId: "c3",
+      fromListId: "l1",
+      toListId: "l1",
+      toIndex: 0,
+    });
+
+    expect(result.lists.l1.cardIds).toEqual(["c3", "c1", "c2"]);
+  });
+
+ 
+  it("moves a card into an empty list", () => {
+    const result = reducer(moveStart, { type: "moveCard", cardId: "c1", fromListId: "l1", toListId: "l3", toIndex: 0,})
+
+    expect(result.lists.l3.cardIds).toEqual(["c1"])
+  })
+
+  it("does not change the original state", () => {
+    reducer(moveStart, { type: "moveCard", cardId: "c3", fromListId: "l1", toListId: "l1", toIndex: 1})
+
+    expect(moveStart.lists.l1.cardIds).toEqual(["c1", "c2", "c3"])
+    
+  })
 });
