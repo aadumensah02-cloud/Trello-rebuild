@@ -10,6 +10,7 @@ function App() {
       board={state.boards.board1}
       lists={state.lists}
       cards={state.cards}
+      dispatch={dispatch}
     />
   );
 }
