@@ -29,8 +29,8 @@ describe("renameList", () => {
 });
 
 describe("addList", () => {
-  it("adds the list and puts its id at the end of the board's listIds", () => {
     const newList = { id: "l2", title: "New UI/UX Project", cardIds: [] };
+  it("adds the list and puts its id at the end of the board's listIds", () => { 
     const result = reducer(start, {
       type: "addList",
       boardId: "b1",
@@ -40,6 +40,12 @@ describe("addList", () => {
     expect(result.lists.l2).toEqual(newList);
     expect(result.boards.b1.listIds).toEqual(["l1", "l2"]);
   });
+
+  it("does not change the original state", () => {
+    reducer(start, { type: "addList", boardId: "b1", list: newList })
+
+    expect(start.boards.b1.listIds).toEqual(["l1"])
+  })
 });
 
 const startWithCard: State = {
@@ -60,11 +66,19 @@ describe("deleteList", () => {
     expect(result.boards.b1.listIds).toEqual([]);
     expect(result.cards.c1).toBeUndefined();
   });
+
+  it("does not change the original state", () => {
+    reducer(startWithCard, { type: "deleteList", boardId: "b1", listId: "l1"})
+
+    expect(startWithCard.lists.l1).toBeDefined()
+    expect(startWithCard.boards.b1.listIds).toEqual(["l1"])
+    expect(startWithCard.cards.c1).toBeDefined()
+  })
 });
 
 describe("addCard", () => {
-  it("adds a card and puts its id at the end of the lists cardIds", () => {
     const newCard = { id: "c2", title: "Project Mobile" };
+  it("adds a card and puts its id at the end of the lists cardIds", () => {
     const result = reducer(startWithCard, {
       type: "addCard",
       listId: "l1",
@@ -74,6 +88,13 @@ describe("addCard", () => {
     expect(result.cards.c2).toEqual(newCard);
     expect(result.lists.l1.cardIds).toEqual(["c1", "c2"]);
   });
+
+  it ("does not change the original state", () => {
+    reducer(startWithCard, { type: "addCard", listId: "l1",  card: newCard })
+
+    expect(startWithCard.cards.c2).toBeUndefined()
+    expect(startWithCard.lists.l1.cardIds).toEqual(["c1"])
+  })
 });
 
 describe("editCard", () => {
