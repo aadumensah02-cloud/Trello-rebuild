@@ -100,6 +100,26 @@ export function reducer(state: State, action: Action): State {
         },
       };
     }
+    case "moveCard": {
+      const from = state.lists[action.fromListId];
+      const to = state.lists[action.toListId];
+
+      const newFromIds = from.cardIds.filter((id) => id !== action.cardId);
+      const newToIds = [
+        ...to.cardIds.slice(0, action.toIndex),
+        action.cardId,
+        ...to.cardIds.slice(action.toIndex),
+      ];
+
+      return {
+        ...state,
+        lists: {
+          ...state.lists,
+          [action.fromListId]: { ...from, cardIds: newFromIds },
+          [action.toListId]: { ...to, cardIds: newToIds },
+        },
+      };
+    }
 
     default:
       return state;

@@ -99,17 +99,51 @@ describe("editCard", () => {
 });
 
 describe("deleteCard", () => {
-    it("removes a card and its id from the list", () => {
-        const result = reducer(startWithCard, { type: "deleteCard", cardId: "c1", listId: "l1" })
+  it("removes a card and its id from the list", () => {
+    const result = reducer(startWithCard, {
+      type: "deleteCard",
+      cardId: "c1",
+      listId: "l1",
+    });
 
-        expect(result.cards.c1).toBeUndefined()
-        expect(result.lists.l1.cardIds).toEqual([])
-    })
+    expect(result.cards.c1).toBeUndefined();
+    expect(result.lists.l1.cardIds).toEqual([]);
+  });
 
-    it("does not change the original state", () => {
-        reducer(startWithCard, { type: "deleteCard", cardId: "c1", listId: "l1" })
+  it("does not change the original state", () => {
+    reducer(startWithCard, { type: "deleteCard", cardId: "c1", listId: "l1" });
 
-        expect(startWithCard.cards.c1).toBeDefined()
-        expect(startWithCard.lists.l1.cardIds).toEqual(["c1"])
-    })
-})
+    expect(startWithCard.cards.c1).toBeDefined();
+    expect(startWithCard.lists.l1.cardIds).toEqual(["c1"]);
+  });
+});
+
+const moveStart: State = {
+  boards: { b1: { id: "b1", title: "To-do", listIds: ["l1", "l2", "l3"] } },
+  lists: {
+    l1: { id: "l1", title: "Todo", cardIds: ["c1", "c2", "c3"] },
+    l2: { id: "l2", title: "Work List", cardIds: ["c4"] },
+    l3: { id: "l3", title: "School List", cardIds: [] },
+  },
+  cards: {
+    c1: { id: "c1", title: "One" },
+    c2: { id: "c2", title: "Two" },
+    c3: { id: "c3", title: "Three" },
+    c4: { id: "c4", title: "Four" },
+  },
+};
+
+describe("moveCard", () => {
+  it("move a card to another list at the given index", () => {
+    const result = reducer(moveStart, {
+      type: "moveCard",
+      cardId: "c2",
+      fromListId: "l1",
+      toListId: "l2",
+      toIndex: 0,
+    });
+
+    expect(result.lists.l1.cardIds).toEqual(["c1", "c3"])
+    expect(result.lists.l2.cardIds).toEqual(["c2", "c4"])
+  });
+});
