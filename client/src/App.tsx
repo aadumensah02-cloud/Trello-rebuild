@@ -1,12 +1,17 @@
+import { reducer } from "./reducer";
 import { sampleData } from "./sampleData";
-
 import Board from "./components/Board";
+import { useReducer } from "react";
 
-export default function App() {
-    return (
-        <div>
-            <Board board={sampleData.boards.board1} lists={sampleData.lists} cards={sampleData.cards} />
-            
-        </div>
-    )
+function App() {
+  const [state, dispatch] = useReducer(reducer, sampleData);
+  return (
+    <Board
+      board={state.boards.board1}
+      lists={state.lists}
+      cards={state.cards}
+    />
+  );
 }
+
+export default App;
