@@ -23,7 +23,7 @@ export default function Board({ board, lists, cards, dispatch }: Props) {
         {board.listIds.map((id) => (
           <List key={id} list={lists[id]} cards={cards} dispatch={dispatch} />
         ))}
-        <AddListForm />
+        <AddListForm boardId={board.id} dispatch={dispatch} />
       </div>
     </div>
   );
