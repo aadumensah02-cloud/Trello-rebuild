@@ -8,13 +8,20 @@ import AddCardForm from "./AddCardForm";
 type Props = {
   list: ListType;
   cards: Record<string, CardType>;
+  boardId: string;
   dispatch: Dispatch<Action>;
 };
 
-export default function List({ list, cards, dispatch }: Props) {
+export default function List({ list, cards, boardId, dispatch }: Props) {
   return (
     <div className="list">
-      <ListHeader title={list.title} cardCount={list.cardIds.length} />
+      <ListHeader
+        title={list.title}
+        cardCount={list.cardIds.length}
+        listId={list.id}
+        boardId={boardId}
+        dispatch={dispatch}
+      />
       {list.cardIds.map((id) => (
         <Card key={id} card={cards[id]} listId={list.id} dispatch={dispatch} />
       ))}
