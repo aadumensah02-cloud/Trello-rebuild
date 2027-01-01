@@ -3,6 +3,7 @@ import type { Action } from "../actions";
 import type { List as ListType, Card as CardType } from "../types";
 import Card from "./Card";
 import ListHeader from "./ListHeader";
+import AddCardForm from "./AddCardForm";
 
 type Props = {
   list: ListType;
@@ -17,6 +18,7 @@ export default function List({ list, cards, dispatch }: Props) {
       {list.cardIds.map((id) => (
         <Card key={id} card={cards[id]} listId={list.id} dispatch={dispatch} />
       ))}
+      <AddCardForm listId={list.id} dispatch={dispatch} />
     </div>
   );
 }
