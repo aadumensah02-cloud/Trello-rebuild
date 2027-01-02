@@ -4,6 +4,7 @@ import type { Action } from "./actions";
 export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case "renameList":
+        if(!state.lists[action.listId]) return state;
       return {
         ...state,
         lists: {

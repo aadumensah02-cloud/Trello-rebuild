@@ -26,11 +26,20 @@ describe("renameList", () => {
     });
     expect(start.lists.l1.title).toBe("Complete Web-app");
   });
+
+  it("ignores a list id that doesn't not exist", () => {
+    const result = reducer(start, {
+      type: "renameList",
+      listId: "c6",
+      title: "X",
+    });
+    expect(result).toEqual(start);
+  });
 });
 
 describe("addList", () => {
-    const newList = { id: "l2", title: "New UI/UX Project", cardIds: [] };
-  it("adds the list and puts its id at the end of the board's listIds", () => { 
+  const newList = { id: "l2", title: "New UI/UX Project", cardIds: [] };
+  it("adds the list and puts its id at the end of the board's listIds", () => {
     const result = reducer(start, {
       type: "addList",
       boardId: "b1",
@@ -42,10 +51,10 @@ describe("addList", () => {
   });
 
   it("does not change the original state", () => {
-    reducer(start, { type: "addList", boardId: "b1", list: newList })
+    reducer(start, { type: "addList", boardId: "b1", list: newList });
 
-    expect(start.boards.b1.listIds).toEqual(["l1"])
-  })
+    expect(start.boards.b1.listIds).toEqual(["l1"]);
+  });
 });
 
 const startWithCard: State = {
@@ -68,16 +77,16 @@ describe("deleteList", () => {
   });
 
   it("does not change the original state", () => {
-    reducer(startWithCard, { type: "deleteList", boardId: "b1", listId: "l1"})
+    reducer(startWithCard, { type: "deleteList", boardId: "b1", listId: "l1" });
 
-    expect(startWithCard.lists.l1).toBeDefined()
-    expect(startWithCard.boards.b1.listIds).toEqual(["l1"])
-    expect(startWithCard.cards.c1).toBeDefined()
-  })
+    expect(startWithCard.lists.l1).toBeDefined();
+    expect(startWithCard.boards.b1.listIds).toEqual(["l1"]);
+    expect(startWithCard.cards.c1).toBeDefined();
+  });
 });
 
 describe("addCard", () => {
-    const newCard = { id: "c2", title: "Project Mobile" };
+  const newCard = { id: "c2", title: "Project Mobile" };
   it("adds a card and puts its id at the end of the lists cardIds", () => {
     const result = reducer(startWithCard, {
       type: "addCard",
@@ -89,12 +98,12 @@ describe("addCard", () => {
     expect(result.lists.l1.cardIds).toEqual(["c1", "c2"]);
   });
 
-  it ("does not change the original state", () => {
-    reducer(startWithCard, { type: "addCard", listId: "l1",  card: newCard })
+  it("does not change the original state", () => {
+    reducer(startWithCard, { type: "addCard", listId: "l1", card: newCard });
 
-    expect(startWithCard.cards.c2).toBeUndefined()
-    expect(startWithCard.lists.l1.cardIds).toEqual(["c1"])
-  })
+    expect(startWithCard.cards.c2).toBeUndefined();
+    expect(startWithCard.lists.l1.cardIds).toEqual(["c1"]);
+  });
 });
 
 describe("editCard", () => {
@@ -192,17 +201,27 @@ describe("moveCard", () => {
     expect(result.lists.l1.cardIds).toEqual(["c3", "c1", "c2"]);
   });
 
- 
   it("moves a card into an empty list", () => {
-    const result = reducer(moveStart, { type: "moveCard", cardId: "c1", fromListId: "l1", toListId: "l3", toIndex: 0,})
+    const result = reducer(moveStart, {
+      type: "moveCard",
+      cardId: "c1",
+      fromListId: "l1",
+      toListId: "l3",
+      toIndex: 0,
+    });
 
-    expect(result.lists.l3.cardIds).toEqual(["c1"])
-  })
+    expect(result.lists.l3.cardIds).toEqual(["c1"]);
+  });
 
   it("does not change the original state", () => {
-    reducer(moveStart, { type: "moveCard", cardId: "c3", fromListId: "l1", toListId: "l1", toIndex: 1})
+    reducer(moveStart, {
+      type: "moveCard",
+      cardId: "c3",
+      fromListId: "l1",
+      toListId: "l1",
+      toIndex: 1,
+    });
 
-    expect(moveStart.lists.l1.cardIds).toEqual(["c1", "c2", "c3"])
-    
-  })
+    expect(moveStart.lists.l1.cardIds).toEqual(["c1", "c2", "c3"]);
+  });
 });
