@@ -7,11 +7,15 @@ import type { State } from "./types";
 const STORAGE_KEY = "trello-state";
 
 function loadState(): State {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved === null) {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === null) {
+      return sampleData;
+    }
+    return JSON.parse(saved);
+  } catch {
     return sampleData;
   }
-  return JSON.parse(saved);
 }
 
 function App() {
