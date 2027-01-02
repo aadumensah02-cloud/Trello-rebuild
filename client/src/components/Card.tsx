@@ -3,9 +3,9 @@ import type { Dispatch } from "react";
 import type { Action } from "../actions";
 import { useState } from "react";
 
-type Props = { card: CardType; listId: string; dispatch: Dispatch<Action> };
+type Props = { card: CardType; listId: string; index: number; dispatch: Dispatch<Action> };
 
-export default function Card({ card, listId, dispatch }: Props) {
+export default function Card({ card, listId, index, dispatch }: Props) {
   const [isEditing, setIsEditing] = useState(false);
   const [draft, setDraft] = useState(card.title);
 
@@ -16,10 +16,26 @@ export default function Card({ card, listId, dispatch }: Props) {
     setIsEditing(false);
   }
 
+  function handleDrop(e: React.DragEvent) {
+    e.preventDefault()
+    e.stopPropagation()
+    const data = JSON.parse(e.dataTransfer.getData("text/plain"))
+
+    dispatch ({
+        type: "moveCard",
+        cardId: data.cardId,
+        fromListId: data.fromListId,
+        toListId: listId,
+        toIndex: index,
+    })
+  }
+
   return (
     <div
       className="card"
       draggable
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={handleDrop}
       onDragStart={(e) => {
         e.dataTransfer.setData(
           "text/plain",

@@ -43,8 +43,8 @@ export default function List({ list, cards, boardId, dispatch }: Props) {
         boardId={boardId}
         dispatch={dispatch}
       />
-      {list.cardIds.map((id) => (
-        <Card key={id} card={cards[id]} listId={list.id} dispatch={dispatch} />
+      {list.cardIds.map((id, index) => (
+        <Card key={id} card={cards[id]} listId={list.id} index={index} dispatch={dispatch} />
       ))}
       <AddCardForm listId={list.id} dispatch={dispatch} />
     </div>
