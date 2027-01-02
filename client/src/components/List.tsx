@@ -13,8 +13,29 @@ type Props = {
 };
 
 export default function List({ list, cards, boardId, dispatch }: Props) {
+  function handleDrop(e: React.DragEvent) {
+    e.preventDefault();
+    const data = JSON.parse(e.dataTransfer.getData("text/plain"));
+    const toIndex =
+      data.fromListId === list.id
+        ? list.cardIds.length - 1
+        : list.cardIds.length;
+
+    dispatch({
+      type: "moveCard",
+      cardId: data.cardId,
+      fromListId: data.fromListId,
+      toListId: list.id,
+      toIndex,
+    });
+  }
+
   return (
-    <div className="list">
+    <div
+      className="list"
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={handleDrop}
+    >
       <ListHeader
         title={list.title}
         cardCount={list.cardIds.length}

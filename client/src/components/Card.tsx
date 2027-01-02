@@ -17,7 +17,17 @@ export default function Card({ card, listId, dispatch }: Props) {
   }
 
   return (
-    <div className="card">
+    <div
+      className="card"
+      draggable
+      onDragStart={(e) => {
+        e.dataTransfer.setData(
+          "text/plain",
+          JSON.stringify({ cardId: card.id, fromListId: listId}),
+        );
+        e.dataTransfer.effectAllowed = "move";
+      }}
+    >
       {isEditing ? (
         <input
           value={draft}
